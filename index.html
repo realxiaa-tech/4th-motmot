@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#d87d9f">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Our Favorite Memories</title>
   <style>
     * {
@@ -22,8 +22,10 @@
       justify-content: center;
       align-items: center;
       min-height: 100vh;
+      min-height: 100dvh;
       padding: 16px;
       overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
     @keyframes gradientBG {
@@ -66,4 +68,396 @@
       border-radius: 24px;
       border: 3px solid rgba(255, 255, 255, 0.78);
       box-shadow: 0 18px 45px rgba(79, 48, 84, 0.28);
-      background: #fff
+      background: #fff;
+      touch-action: pan-y;
+      overscroll-behavior: contain;
+    }
+
+    .music-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 4;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
+      color: #d6336c;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s, background 0.2s;
+      touch-action: manipulation;
+    }
+
+    .music-btn:active {
+      transform: scale(0.95);
+    }
+
+    .music-btn.playing {
+      background: #ff4d88;
+      color: white;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 77, 136, 0.6); }
+      70% { box-shadow: 0 0 0 10px rgba(255, 77, 136, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 77, 136, 0); }
+    }
+
+    .slides-wrapper {
+      display: flex;
+      height: 100%;
+      transition: transform 0.35s ease-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .slide img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .caption {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(transparent, rgba(45, 10, 30, 0.85));
+      color: #fff;
+      padding: 70px 24px 42px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .caption h2 {
+      font-size: clamp(1.25rem, 5vw, 1.55rem);
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .caption p {
+      font-size: clamp(0.88rem, 3.5vw, 1rem);
+      opacity: 0.95;
+      line-height: 1.45;
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(4px);
+      color: white;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .prev { left: 12px; }
+    .next { right: 12px; }
+
+    .dots {
+      position: absolute;
+      bottom: 14px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      z-index: 3;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+      touch-action: manipulation;
+    }
+
+    .dot.active {
+      background: #fff;
+      transform: scale(1.3);
+    }
+
+    .nav-btn:focus-visible,
+    .music-btn:focus-visible,
+    .dot:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 480px), (max-height: 680px) {
+      body {
+        padding: 10px;
+      }
+
+      .slideshow-container {
+        max-width: none;
+        height: calc(100vh - 20px);
+        height: calc(100dvh - 20px);
+        min-height: 0;
+        border-radius: 18px;
+      }
+
+      .nav-btn {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body,
+      .music-btn.playing {
+        animation: none;
+      }
+
+      .slides-wrapper {
+        transition-duration: 0.01ms;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-circle circle-1"></div>
+  <div class="bg-circle circle-2"></div>
+
+  <div class="slideshow-container" id="slideshow">
+    <button
+      class="music-btn"
+      id="musicBtn"
+      type="button"
+      aria-label="Play music"
+      aria-pressed="false"
+    >
+      <span id="musicIcon">🎵</span>
+      <span id="musicText">Play Music</span>
+    </button>
+
+    <audio id="bgMusic" loop preload="metadata">
+      <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="slides-wrapper" id="slidesWrapper">
+      <div class="slide">
+        <img
+          src="Image.jpg"
+          alt="Favorite memory one"
+          decoding="async"
+          draggable="false"
+        >
+        <div class="caption">
+          <h2>Our Favorite Moments</h2>
+          <p>A little piece of our story, held close forever</p>
+        </div>
+      </div>
+
+      <div class="slide">
+        <img
+          src="image2.jpg"
+          alt="Favorite memory two"
+          decoding="async"
+          draggable="false"
+        >
+        <div class="caption">
+          <h2>Every Moment Counts</h2>
+          <p>The laughs, the smiles, and everything in between</p>
+        </div>
+      </div>
+
+      <div class="slide">
+        <img
+          src="image3.jpg"
+          alt="Favorite memory three"
+          decoding="async"
+          draggable="false"
+        >
+        <div class="caption">
+          <h2>Always &amp; Forever</h2>
+          <p>Three memories. One beautiful story.</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-btn prev" type="button" aria-label="Previous slide">
+      &#10094;
+    </button>
+    <button class="nav-btn next" type="button" aria-label="Next slide">
+      &#10095;
+    </button>
+
+    <div class="dots" id="dotsContainer"></div>
+  </div>
+
+  <script>
+    const wrapper = document.getElementById('slidesWrapper');
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dotsContainer');
+    const slideshow = document.getElementById('slideshow');
+
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicText = document.getElementById('musicText');
+
+    let isPlaying = false;
+    let currentIndex = 0;
+    let startX = 0;
+    let endX = 0;
+
+    async function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+      } else {
+        try {
+          await bgMusic.play();
+        } catch (error) {
+          musicText.textContent = 'Tap to try again';
+          console.warn('Audio playback was blocked:', error);
+        }
+      }
+    }
+
+    musicBtn.addEventListener('click', toggleMusic);
+
+    bgMusic.addEventListener('play', () => {
+      isPlaying = true;
+      musicBtn.classList.add('playing');
+      musicBtn.setAttribute('aria-pressed', 'true');
+      musicBtn.setAttribute('aria-label', 'Pause music');
+      musicIcon.textContent = '⏸️';
+      musicText.textContent = 'Pause';
+    });
+
+    bgMusic.addEventListener('pause', () => {
+      isPlaying = false;
+      musicBtn.classList.remove('playing');
+      musicBtn.setAttribute('aria-pressed', 'false');
+      musicBtn.setAttribute('aria-label', 'Play music');
+      musicIcon.textContent = '🎵';
+      musicText.textContent = 'Play Music';
+    });
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      dot.setAttribute('role', 'button');
+      dot.setAttribute('tabindex', '0');
+      dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+
+      if (index === 0) {
+        dot.classList.add('active');
+      }
+
+      dot.addEventListener('click', () => goToSlide(index));
+      dot.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          goToSlide(index);
+        }
+      });
+
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+    updateSlideshow();
+
+    function updateSlideshow() {
+      wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+      dots.forEach((dot, index) => {
+        const isActive = index === currentIndex;
+        dot.classList.toggle('active', isActive);
+        dot.setAttribute(
+          'aria-current',
+          isActive ? 'true' : 'false'
+        );
+      });
+
+      slides.forEach((slide, index) => {
+        slide.setAttribute(
+          'aria-hidden',
+          index === currentIndex ? 'false' : 'true'
+        );
+      });
+    }
+
+    function moveSlide(step) {
+      currentIndex =
+        (currentIndex + step + slides.length) % slides.length;
+      updateSlideshow();
+    }
+
+    function goToSlide(index) {
+      currentIndex = index;
+      updateSlideshow();
+    }
+
+    document
+      .querySelector('.prev')
+      .addEventListener('click', () => moveSlide(-1));
+
+    document
+      .querySelector('.next')
+      .addEventListener('click', () => moveSlide(1));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') moveSlide(-1);
+      if (event.key === 'ArrowRight') moveSlide(1);
+    });
+
+    slideshow.addEventListener('touchstart', (event) => {
+      startX = event.touches[0].clientX;
+    }, { passive: true });
+
+    slideshow.addEventListener('touchend', (event) => {
+      endX = event.changedTouches[0].clientX;
+      handleSwipe();
+    }, { passive: true });
+
+    slideshow.addEventListener('touchmove', (event) => {
+      if (Math.abs(event.touches[0].clientX - startX) > 10) {
+        event.preventDefault();
+      }
+    }, { passive: false });
+
+    function handleSwipe() {
+      const swipeThreshold = 50;
+
+      if (startX - endX > swipeThreshold) {
+        moveSlide(1);
+      } else if (endX - startX > swipeThreshold) {
+        moveSlide(-1);
+      }
+    }
+  </script>
+</body>
+</html>
