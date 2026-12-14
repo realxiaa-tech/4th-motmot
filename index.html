@@ -75,10 +75,10 @@
       position: absolute;
       bottom: -48px;
       left: var(--heart-left);
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.92);
       font-size: var(--heart-size);
       line-height: 1;
-      filter: drop-shadow(0 3px 8px rgba(137, 42, 91, 0.18));
+      filter: drop-shadow(0 3px 10px rgba(137, 42, 91, 0.3));
       animation: floatHeart var(--heart-duration) linear infinite;
       animation-delay: var(--heart-delay);
     }
@@ -88,8 +88,8 @@
         opacity: 0;
         transform: translate3d(0, 0, 0) rotate(-12deg) scale(0.7);
       }
-      12% { opacity: 0.8; }
-      80% { opacity: 0.65; }
+      12% { opacity: 1; }
+      80% { opacity: 0.85; }
       100% {
         opacity: 0;
         transform: translate3d(var(--heart-drift), -110vh, 0) rotate(18deg) scale(1.05);
@@ -450,11 +450,11 @@
   <div class="bg-circle circle-1"></div>
   <div class="bg-circle circle-2"></div>
   <div class="music-hearts" aria-hidden="true">
-    <span class="music-heart" style="--heart-left: 8%; --heart-size: 24px; --heart-duration: 10s; --heart-delay: 0s; --heart-drift: 28px;">♥</span>
-    <span class="music-heart" style="--heart-left: 27%; --heart-size: 18px; --heart-duration: 12s; --heart-delay: 3s; --heart-drift: -22px;">♥</span>
-    <span class="music-heart" style="--heart-left: 49%; --heart-size: 26px; --heart-duration: 11s; --heart-delay: 6s; --heart-drift: 18px;">♥</span>
-    <span class="music-heart" style="--heart-left: 72%; --heart-size: 20px; --heart-duration: 13s; --heart-delay: 2s; --heart-drift: -26px;">♥</span>
-    <span class="music-heart" style="--heart-left: 91%; --heart-size: 25px; --heart-duration: 10s; --heart-delay: 5s; --heart-drift: 20px;">♥</span>
+    <span class="music-heart" style="--heart-left: 8%; --heart-size: 29px; --heart-duration: 10s; --heart-delay: 0s; --heart-drift: 28px;">♥</span>
+    <span class="music-heart" style="--heart-left: 27%; --heart-size: 23px; --heart-duration: 12s; --heart-delay: 3s; --heart-drift: -22px;">♥</span>
+    <span class="music-heart" style="--heart-left: 49%; --heart-size: 31px; --heart-duration: 11s; --heart-delay: 6s; --heart-drift: 18px;">♥</span>
+    <span class="music-heart" style="--heart-left: 72%; --heart-size: 25px; --heart-duration: 13s; --heart-delay: 2s; --heart-drift: -26px;">♥</span>
+    <span class="music-heart" style="--heart-left: 91%; --heart-size: 30px; --heart-duration: 10s; --heart-delay: 5s; --heart-drift: 20px;">♥</span>
   </div>
 
   <section class="surprise-screen" id="surpriseScreen" aria-label="A surprise for you">
