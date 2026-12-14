@@ -57,6 +57,124 @@
       right: -50px;
     }
 
+    .surprise-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.34), transparent 30%),
+        linear-gradient(-45deg, #d97794, #f3bacb, #bd91c3, #7d84b4);
+      background-size: auto, 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .surprise-screen[hidden] {
+      display: none;
+    }
+
+    .surprise-screen.leaving {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .surprise-title {
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      text-align: center;
+      text-shadow: 0 2px 12px rgba(90, 37, 76, 0.35);
+      padding: 0 20px;
+    }
+
+    .balloon-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 48px;
+    }
+
+    .surprise-balloon {
+      position: relative;
+      z-index: 1;
+      width: clamp(140px, 34vw, 190px);
+      height: clamp(170px, 40vw, 220px);
+      border: 0;
+      border-radius: 50% 50% 46% 46% / 43% 43% 57% 57%;
+      background:
+        radial-gradient(ellipse at 29% 24%, rgba(255, 255, 255, 0.72) 0 5%, transparent 6%),
+        radial-gradient(ellipse at 34% 30%, #ffb7d0 0, #f36b9a 38%, #d6336c 78%);
+      box-shadow:
+        inset -14px -18px 24px rgba(126, 28, 73, 0.2),
+        0 18px 35px rgba(96, 38, 90, 0.25);
+      color: #fff;
+      font: 700 1.15rem/1 system-ui, sans-serif;
+      letter-spacing: 0.12em;
+      text-shadow: 0 2px 8px rgba(108, 24, 65, 0.38);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .surprise-balloon:active {
+      transform: scale(0.96);
+    }
+
+    .surprise-balloon::after {
+      content: "";
+      position: absolute;
+      top: calc(100% - 2px);
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-top: 15px solid #d6336c;
+    }
+
+    .balloon-string {
+      width: 2px;
+      height: 64px;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      transform: rotate(3deg);
+      transform-origin: top;
+    }
+
+    .surprise-balloon:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 8px;
+    }
+
+    .surprise-balloon.popping {
+      animation: balloonPop 0.38s ease-in forwards;
+      pointer-events: none;
+    }
+
+    .poster[hidden] {
+      display: none;
+    }
+
+    .poster.revealed {
+      animation: posterReveal 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    @keyframes balloonPop {
+      0% { transform: scale(1); opacity: 1; }
+      55% { transform: scale(1.18); opacity: 1; }
+      100% { transform: scale(0.05); opacity: 0; }
+    }
+
+    @keyframes posterReveal {
+      from { opacity: 0; transform: scale(0.94) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
     .poster {
       position: relative;
       z-index: 1;
@@ -272,8 +390,14 @@
 
     @media (prefers-reduced-motion: reduce) {
       body,
-      .music-btn.playing {
+      .music-btn.playing,
+      .surprise-screen {
         animation: none;
+      }
+
+      .surprise-balloon.popping,
+      .poster.revealed {
+        animation-duration: 0.01ms;
       }
     }
   </style>
@@ -282,7 +406,17 @@
   <div class="bg-circle circle-1"></div>
   <div class="bg-circle circle-2"></div>
 
-  <main class="poster" aria-label="Fourth monthsary poster for Ericha">
+  <section class="surprise-screen" id="surpriseScreen" aria-label="A surprise for you">
+    <h1 class="surprise-title">A little surprise for you</h1>
+    <div class="balloon-wrap">
+      <button class="surprise-balloon" id="surpriseBalloon" type="button" aria-label="Tap me to open your surprise">
+        TAP ME
+      </button>
+      <span class="balloon-string" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <main class="poster" id="poster" aria-label="Fourth monthsary poster for Ericha" tabindex="-1" hidden>
     <button
       class="music-btn"
       id="musicBtn"
@@ -340,8 +474,26 @@
     const musicBtn = document.getElementById('musicBtn');
     const musicIcon = document.getElementById('musicIcon');
     const musicText = document.getElementById('musicText');
+    const surpriseScreen = document.getElementById('surpriseScreen');
+    const surpriseBalloon = document.getElementById('surpriseBalloon');
+    const poster = document.getElementById('poster');
 
     let isPlaying = false;
+
+    surpriseBalloon.addEventListener('click', () => {
+      surpriseBalloon.classList.add('popping');
+
+      window.setTimeout(() => {
+        surpriseScreen.classList.add('leaving');
+        poster.hidden = false;
+        poster.classList.add('revealed');
+
+        window.setTimeout(() => {
+          surpriseScreen.hidden = true;
+          poster.focus({ preventScroll: true });
+        }, 450);
+      }, 360);
+    }, { once: true });
 
     async function toggleMusic() {
       if (isPlaying) {
