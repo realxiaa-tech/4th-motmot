@@ -64,7 +64,6 @@
       overflow: hidden;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.6s ease;
     }
 
     body.music-playing .music-hearts {
@@ -73,23 +72,27 @@
 
     .music-heart {
       position: absolute;
-      bottom: -48px;
+      bottom: -8px;
       left: var(--heart-left);
-      color: rgba(255, 255, 255, 0.92);
+      color: var(--heart-color);
       font-size: var(--heart-size);
       line-height: 1;
       filter: drop-shadow(0 3px 10px rgba(137, 42, 91, 0.3));
+      opacity: 0.95;
       animation: floatHeart var(--heart-duration) linear infinite;
-      animation-delay: var(--heart-delay);
+      animation-play-state: paused;
+    }
+
+    body.music-playing .music-heart {
+      animation-play-state: running;
     }
 
     @keyframes floatHeart {
       0% {
-        opacity: 0;
+        opacity: 1;
         transform: translate3d(0, 0, 0) rotate(-12deg) scale(0.7);
       }
-      12% { opacity: 1; }
-      80% { opacity: 0.85; }
+      80% { opacity: 0.9; }
       100% {
         opacity: 0;
         transform: translate3d(var(--heart-drift), -110vh, 0) rotate(18deg) scale(1.05);
@@ -430,13 +433,12 @@
     @media (prefers-reduced-motion: reduce) {
       body,
       .music-btn.playing,
-      .surprise-screen,
-      .music-heart {
+      .surprise-screen {
         animation: none;
       }
 
       .music-heart {
-        display: none;
+        animation: none;
       }
 
       .surprise-balloon.popping,
@@ -450,11 +452,11 @@
   <div class="bg-circle circle-1"></div>
   <div class="bg-circle circle-2"></div>
   <div class="music-hearts" aria-hidden="true">
-    <span class="music-heart" style="--heart-left: 8%; --heart-size: 29px; --heart-duration: 10s; --heart-delay: 0s; --heart-drift: 28px;">♥</span>
-    <span class="music-heart" style="--heart-left: 27%; --heart-size: 23px; --heart-duration: 12s; --heart-delay: 3s; --heart-drift: -22px;">♥</span>
-    <span class="music-heart" style="--heart-left: 49%; --heart-size: 31px; --heart-duration: 11s; --heart-delay: 6s; --heart-drift: 18px;">♥</span>
-    <span class="music-heart" style="--heart-left: 72%; --heart-size: 25px; --heart-duration: 13s; --heart-delay: 2s; --heart-drift: -26px;">♥</span>
-    <span class="music-heart" style="--heart-left: 91%; --heart-size: 30px; --heart-duration: 10s; --heart-delay: 5s; --heart-drift: 20px;">♥</span>
+    <span class="music-heart" style="--heart-left: 8%; --heart-color: #ff3e83; --heart-size: 29px; --heart-duration: 10s; --heart-drift: 28px;">♥</span>
+    <span class="music-heart" style="--heart-left: 27%; --heart-color: #8e59d5; --heart-size: 23px; --heart-duration: 12s; --heart-drift: -22px;">♥</span>
+    <span class="music-heart" style="--heart-left: 49%; --heart-color: #ff704d; --heart-size: 31px; --heart-duration: 11s; --heart-drift: 18px;">♥</span>
+    <span class="music-heart" style="--heart-left: 72%; --heart-color: #594fce; --heart-size: 25px; --heart-duration: 13s; --heart-drift: -26px;">♥</span>
+    <span class="music-heart" style="--heart-left: 91%; --heart-color: #ffca45; --heart-size: 30px; --heart-duration: 10s; --heart-drift: 20px;">♥</span>
   </div>
 
   <section class="surprise-screen" id="surpriseScreen" aria-label="A surprise for you">
