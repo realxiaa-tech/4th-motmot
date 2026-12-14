@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#d87d9f">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%22.9em%22 font-size=%2254%22>❤️</text></svg>">
   <title>HAPPY 4TH MONTHSARY MY LOVIE</title>
   <style>
     * {
@@ -23,8 +23,8 @@
       align-items: center;
       min-height: 100vh;
       min-height: 100dvh;
-      padding: 16px;
-      overflow: hidden;
+      padding: 24px;
+      overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -35,7 +35,7 @@
     }
 
     .bg-circle {
-      position: absolute;
+      position: fixed;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.25);
       filter: blur(20px);
@@ -57,20 +57,18 @@
       right: -50px;
     }
 
-    .slideshow-container {
+    .poster {
       position: relative;
       z-index: 1;
-      width: 100%;
-      max-width: 440px;
-      height: min(78vh, 680px);
-      min-height: 520px;
+      width: min(920px, 100%);
+      min-height: 620px;
       overflow: hidden;
       border-radius: 24px;
       border: 3px solid rgba(255, 255, 255, 0.78);
       box-shadow: 0 18px 45px rgba(79, 48, 84, 0.28);
       background: #fff;
-      touch-action: pan-y;
-      overscroll-behavior: contain;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
     }
 
     .music-btn {
@@ -78,7 +76,7 @@
       top: 16px;
       right: 16px;
       z-index: 4;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(6px);
       color: #d6336c;
       border: none;
@@ -111,40 +109,50 @@
       100% { box-shadow: 0 0 0 0 rgba(255, 77, 136, 0); }
     }
 
-    .slides-wrapper {
-      display: flex;
-      height: 100%;
-      transition: transform 0.35s ease-out;
+    .photo-collage {
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: 1fr 0.72fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+      padding: 8px;
+      background: #fff;
     }
 
-    .slide {
-      min-width: 100%;
-      height: 100%;
+    .photo {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #e8b0c3;
     }
 
-    .slide img {
-      position: absolute;
-      top: 0;
-      left: 0;
+    .photo:first-child {
+      grid-row: 1 / 3;
+    }
+
+    .photo img {
       width: 100%;
       height: 100%;
+      display: block;
       object-fit: cover;
-      z-index: 1;
+    }
+
+    .photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(73, 31, 61, 0.02), rgba(73, 31, 61, 0.38));
     }
 
     .photo-word {
       position: absolute;
-      top: 32px;
-      left: 50%;
       z-index: 2;
+      top: 18px;
+      left: 50%;
       transform: translateX(-50%);
       color: #fff;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2rem, 12vw, 4rem);
+      font-size: clamp(1.15rem, 3.5vw, 2.2rem);
       font-weight: 700;
       letter-spacing: 0.12em;
       text-align: center;
@@ -152,100 +160,113 @@
       pointer-events: none;
     }
 
-    .caption {
+    .photo:first-child .photo-word {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+    }
+
+    .message {
       position: relative;
-      z-index: 2;
-      background: linear-gradient(transparent, rgba(45, 10, 30, 0.85));
-      color: #fff;
-      padding: 70px 24px 42px;
-      text-align: center;
-      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 76px 44px 44px;
+      color: #71364f;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.7), transparent 34%),
+        linear-gradient(145deg, #fff8fb, #f7dfe8);
     }
 
-    .caption h2 {
-      font-size: clamp(1.25rem, 5vw, 1.55rem);
+    .message h1 {
+      color: #b82f62;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-wrap: balance;
+      margin-bottom: 26px;
+    }
+
+    .message h2 {
+      color: #a82d57;
+      font-size: clamp(1.25rem, 2.4vw, 1.55rem);
       margin-bottom: 8px;
-      letter-spacing: 0.01em;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     }
 
-    .caption p {
-      font-size: clamp(0.88rem, 3.5vw, 1rem);
-      opacity: 0.95;
-      line-height: 1.45;
+    .message p {
+      font-size: clamp(0.95rem, 1.7vw, 1.08rem);
+      line-height: 1.55;
     }
 
-    .nav-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 3;
-      background: rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(4px);
-      color: white;
-      border: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
+    .thank-you {
+      margin: 22px 0 18px;
     }
 
-    .prev { left: 12px; }
-    .next { right: 12px; }
-
-    .dots {
-      position: absolute;
-      bottom: 14px;
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      z-index: 3;
+    .forever {
+      padding-top: 18px;
+      border-top: 1px solid rgba(184, 47, 98, 0.16);
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.5);
-      cursor: pointer;
-      transition: background 0.3s, transform 0.3s;
-      touch-action: manipulation;
+    .signature {
+      display: block;
+      margin-top: 8px;
+      color: #b82f62;
     }
 
-    .dot.active {
-      background: #fff;
-      transform: scale(1.3);
-    }
-
-    .nav-btn:focus-visible,
-    .music-btn:focus-visible,
-    .dot:focus-visible {
+    .music-btn:focus-visible {
       outline: 3px solid #fff;
       outline-offset: 3px;
     }
 
-    @media (max-width: 480px), (max-height: 680px) {
+    @media (max-width: 760px) {
       body {
+        align-items: flex-start;
         padding: 10px;
+        overflow-y: auto;
       }
 
-      .slideshow-container {
-        max-width: none;
-        height: calc(100vh - 20px);
-        height: calc(100dvh - 20px);
+      .poster {
+        grid-template-columns: 1fr;
         min-height: 0;
         border-radius: 18px;
       }
 
-      .nav-btn {
-        width: 34px;
-        height: 34px;
+      .photo-collage {
+        min-height: 430px;
+      }
+
+      .message {
+        padding: 42px 28px 36px;
+      }
+
+      .message h1 {
+        max-width: 430px;
+        padding-right: 80px;
+      }
+
+      .music-btn {
+        top: 12px;
+        right: 12px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .photo-collage {
+        min-height: 340px;
+        grid-template-columns: 1fr 0.68fr;
+        gap: 6px;
+        padding: 6px;
+      }
+
+      .photo {
+        border-radius: 12px;
+      }
+
+      .message {
+        padding: 36px 22px 30px;
+      }
+
+      .message h1 {
+        font-size: 2.15rem;
       }
     }
 
@@ -254,10 +275,6 @@
       .music-btn.playing {
         animation: none;
       }
-
-      .slides-wrapper {
-        transition-duration: 0.01ms;
-      }
     }
   </style>
 </head>
@@ -265,7 +282,7 @@
   <div class="bg-circle circle-1"></div>
   <div class="bg-circle circle-2"></div>
 
-  <div class="slideshow-container" id="slideshow">
+  <main class="poster" aria-label="Fourth monthsary poster for Ericha">
     <button
       class="music-btn"
       id="musicBtn"
@@ -281,75 +298,50 @@
       <source src="song.mp3" type="audio/mpeg">
     </audio>
 
-    <div class="slides-wrapper" id="slidesWrapper">
-      <div class="slide">
-        <img
-          src="Image.jpg"
-          alt="Favorite memory one"
-          decoding="async"
-          draggable="false"
-        >
+    <section class="photo-collage" aria-label="Our favorite memories">
+      <figure class="photo">
+        <img src="Image.jpg" alt="Favorite memory one" decoding="async">
         <div class="photo-word" aria-hidden="true">LOVE</div>
-        <div class="caption">
-          <h2>HAPPY 4TH MONTHSARY MY LOVIE</h2>
-          <p>Dearest Ericha,<br>Happy monthsary, my love.<br>Looking back on this past month, my favorite moments are all the ones I spent with you.</p>
-        </div>
-      </div>
-
-      <div class="slide">
-        <img
-          src="image2.jpg"
-          alt="Favorite memory two"
-          decoding="async"
-          draggable="false"
-        >
+      </figure>
+      <figure class="photo">
+        <img src="image2.jpg" alt="Favorite memory two" decoding="async">
         <div class="photo-word" aria-hidden="true">YOURS</div>
-        <div class="caption">
-          <h2>Thank you</h2>
-          <p>Thank you for your patience, your kindness, and for always making me feel special.</p>
-        </div>
-      </div>
-
-      <div class="slide">
-        <img
-          src="image3.jpg"
-          alt="Favorite memory three"
-          decoding="async"
-          draggable="false"
-        >
+      </figure>
+      <figure class="photo">
+        <img src="image3.jpg" alt="Favorite memory three" decoding="async">
         <div class="photo-word" aria-hidden="true">FOREVER</div>
-        <div class="caption">
-          <h2>Always &amp; Forever</h2>
-          <p>I am so grateful to have you by my side, and I can't wait to see what the future holds for us.<br><strong>Forever yours,<br>Your yannie</strong></p>
-        </div>
+      </figure>
+    </section>
+
+    <section class="message">
+      <h1>HAPPY 4TH MONTHSARY MY LOVIE</h1>
+
+      <div>
+        <h2>Dearest Ericha</h2>
+        <p>Happy monthsary, my love.<br>Looking back on this past month, my favorite moments are all the ones I spent with you.</p>
       </div>
-    </div>
 
-    <button class="nav-btn prev" type="button" aria-label="Previous slide">
-      &#10094;
-    </button>
-    <button class="nav-btn next" type="button" aria-label="Next slide">
-      &#10095;
-    </button>
+      <div class="thank-you">
+        <h2>Thank you</h2>
+        <p>Thank you for your patience, your kindness, and for always making me feel special.</p>
+      </div>
 
-    <div class="dots" id="dotsContainer"></div>
-  </div>
+      <div class="forever">
+        <h2>Always &amp; Forever</h2>
+        <p>I am so grateful to have you by my side, and I can't wait to see what the future holds for us.
+          <strong class="signature">Forever yours,<br>Your yannie</strong>
+        </p>
+      </div>
+    </section>
+  </main>
 
   <script>
-    const wrapper = document.getElementById('slidesWrapper');
-    const slides = document.querySelectorAll('.slide');
-    const dotsContainer = document.getElementById('dotsContainer');
-    const slideshow = document.getElementById('slideshow');
-
     const bgMusic = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicBtn');
     const musicIcon = document.getElementById('musicIcon');
     const musicText = document.getElementById('musicText');
 
     let isPlaying = false;
-    let currentIndex = 0;
-    let startX = 0;
-    let endX = 0;
 
     async function toggleMusic() {
       if (isPlaying) {
@@ -383,100 +375,6 @@
       musicIcon.textContent = '🎵';
       musicText.textContent = 'Play Music';
     });
-
-    slides.forEach((_, index) => {
-      const dot = document.createElement('div');
-      dot.classList.add('dot');
-      dot.setAttribute('role', 'button');
-      dot.setAttribute('tabindex', '0');
-      dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
-
-      if (index === 0) {
-        dot.classList.add('active');
-      }
-
-      dot.addEventListener('click', () => goToSlide(index));
-      dot.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          goToSlide(index);
-        }
-      });
-
-      dotsContainer.appendChild(dot);
-    });
-
-    const dots = document.querySelectorAll('.dot');
-    updateSlideshow();
-
-    function updateSlideshow() {
-      wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-      dots.forEach((dot, index) => {
-        const isActive = index === currentIndex;
-        dot.classList.toggle('active', isActive);
-        dot.setAttribute(
-          'aria-current',
-          isActive ? 'true' : 'false'
-        );
-      });
-
-      slides.forEach((slide, index) => {
-        slide.setAttribute(
-          'aria-hidden',
-          index === currentIndex ? 'false' : 'true'
-        );
-      });
-    }
-
-    function moveSlide(step) {
-      currentIndex =
-        (currentIndex + step + slides.length) % slides.length;
-      updateSlideshow();
-    }
-
-    function goToSlide(index) {
-      currentIndex = index;
-      updateSlideshow();
-    }
-
-    document
-      .querySelector('.prev')
-      .addEventListener('click', () => moveSlide(-1));
-
-    document
-      .querySelector('.next')
-      .addEventListener('click', () => moveSlide(1));
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') moveSlide(-1);
-      if (event.key === 'ArrowRight') moveSlide(1);
-    });
-
-    slideshow.addEventListener('touchstart', (event) => {
-      startX = event.touches[0].clientX;
-    }, { passive: true });
-
-    slideshow.addEventListener('touchend', (event) => {
-      endX = event.changedTouches[0].clientX;
-      handleSwipe();
-    }, { passive: true });
-
-    slideshow.addEventListener('touchmove', (event) => {
-      if (Math.abs(event.touches[0].clientX - startX) > 10) {
-        event.preventDefault();
-      }
-    }, { passive: false });
-
-    function handleSwipe() {
-      const swipeThreshold = 50;
-
-      if (startX - endX > swipeThreshold) {
-        moveSlide(1);
-      } else if (endX - startX > swipeThreshold) {
-        moveSlide(-1);
-      }
-    }
   </script>
 </body>
 </html>
