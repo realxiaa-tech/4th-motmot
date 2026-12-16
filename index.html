@@ -220,15 +220,15 @@
     .poster {
       position: relative;
       z-index: 1;
-      width: min(920px, 100%);
-      min-height: 620px;
+      width: min(860px, 100%);
+      min-height: 0;
       overflow: hidden;
       border-radius: 24px;
       border: 3px solid rgba(255, 255, 255, 0.78);
       box-shadow: 0 18px 45px rgba(79, 48, 84, 0.28);
       background: #fff;
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+      display: flex;
+      flex-direction: column;
     }
 
     .music-btn {
@@ -269,39 +269,56 @@
       100% { box-shadow: 0 0 0 0 rgba(255, 77, 136, 0); }
     }
 
-    .photo-collage {
-      min-height: 620px;
+    .memory {
       display: grid;
-      grid-template-columns: 1fr 0.72fr;
-      grid-template-rows: 1fr 1fr;
-      gap: 8px;
-      padding: 8px;
-      background: #fff;
+      grid-template-columns: minmax(240px, 0.82fr) minmax(0, 1.18fr);
+      align-items: stretch;
+      background: linear-gradient(145deg, #fff8fb, #f7dfe8);
     }
 
-    .photo {
+    .memory + .memory {
+      border-top: 2px solid rgba(184, 47, 98, 0.14);
+    }
+
+    .memory:nth-of-type(even) .memory-photo {
+      order: 2;
+    }
+
+    .memory-photo {
       position: relative;
+      min-height: 390px;
       overflow: hidden;
-      border-radius: 16px;
       background: #e8b0c3;
     }
 
-    .photo:first-child {
-      grid-row: 1 / 3;
-    }
-
-    .photo img {
+    .memory-photo img {
       width: 100%;
       height: 100%;
       display: block;
       object-fit: cover;
     }
 
-    .photo::after {
+    .memory-photo::after {
       content: "";
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg, rgba(73, 31, 61, 0.02), rgba(73, 31, 61, 0.38));
+    }
+
+    .memory-photo .photo-word {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+    }
+
+    .letter-part {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 42px clamp(24px, 4vw, 48px);
+      color: #71364f;
+    }
+
+    .memory:first-of-type .letter-part {
+      padding-top: 82px;
     }
 
     .photo-word {
@@ -320,23 +337,7 @@
       pointer-events: none;
     }
 
-    .photo:first-child .photo-word {
-      font-size: clamp(2rem, 5vw, 3.6rem);
-    }
-
-    .message {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 76px 44px 44px;
-      color: #71364f;
-      background:
-        radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.7), transparent 34%),
-        linear-gradient(145deg, #fff8fb, #f7dfe8);
-    }
-
-    .message h1 {
+    .letter-part h1 {
       color: #b82f62;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(2rem, 4.5vw, 3.25rem);
@@ -346,36 +347,22 @@
       margin-bottom: 26px;
     }
 
-    .message h2 {
+    .letter-part h2 {
       color: #a82d57;
       font-size: clamp(1.25rem, 2.4vw, 1.55rem);
       margin-bottom: 8px;
     }
 
-    .message p {
+    .letter-part p {
       font-size: clamp(0.95rem, 1.7vw, 1.08rem);
       line-height: 1.55;
-    }
-
-    .thank-you {
-      margin: 22px 0 18px;
-    }
-
-    .forever {
-      padding-top: 18px;
-      border-top: 1px solid rgba(184, 47, 98, 0.16);
-    }
-
-    .signature {
-      display: block;
-      margin-top: 8px;
-      color: #b82f62;
+      overflow-wrap: anywhere;
     }
 
     .video-section {
-      grid-column: 1 / -1;
       padding: 28px;
       background: linear-gradient(145deg, #fff8fb, #f7dfe8);
+      border-top: 2px solid rgba(184, 47, 98, 0.14);
     }
 
     .video-section h2 {
@@ -419,26 +406,32 @@
       }
 
       .poster {
-        grid-template-columns: 1fr;
         min-height: 0;
         border-radius: 18px;
       }
 
-      .photo-collage {
-        min-height: 430px;
+      .memory {
+        grid-template-columns: minmax(190px, 0.8fr) minmax(0, 1.2fr);
       }
 
-      .message {
-        padding: 42px 28px 36px;
+      .memory-photo {
+        min-height: 360px;
       }
 
       .video-section {
         padding: 22px;
       }
 
-      .message h1 {
-        max-width: 430px;
-        padding-right: 80px;
+      .letter-part {
+        padding: 64px 24px 32px;
+      }
+
+      .memory:first-of-type .letter-part {
+        padding-top: 78px;
+      }
+
+      .letter-part h1 {
+        font-size: clamp(1.8rem, 5vw, 2.4rem);
       }
 
       .music-btn {
@@ -448,26 +441,34 @@
     }
 
     @media (max-width: 440px) {
-      .photo-collage {
-        min-height: 340px;
-        grid-template-columns: 1fr 0.68fr;
-        gap: 6px;
-        padding: 6px;
+      .memory {
+        grid-template-columns: 1fr;
       }
 
-      .photo {
-        border-radius: 12px;
+      .memory:nth-of-type(even) .memory-photo {
+        order: 0;
       }
 
-      .message {
-        padding: 36px 22px 30px;
+      .memory-photo {
+        min-height: 0;
+        height: 74vw;
+        max-height: 420px;
+      }
+
+      .memory-photo img {
+        object-position: center 35%;
+      }
+
+      .letter-part {
+        padding: 32px 22px;
       }
 
       .video-section {
         padding: 16px;
       }
 
-      .message h1 {
+      .letter-part h1 {
+        padding-right: 76px;
         font-size: 2.15rem;
       }
     }
@@ -528,41 +529,40 @@
       <source src="song.mp3" type="audio/mpeg">
     </audio>
 
-    <section class="photo-collage" aria-label="Our favorite memories">
-      <figure class="photo">
+    <article class="memory">
+      <figure class="memory-photo">
         <img src="Image.jpg" alt="Favorite memory one" decoding="async">
         <div class="photo-word" aria-hidden="true">LOVE</div>
       </figure>
-      <figure class="photo">
+      <section class="letter-part">
+        <h1>HAPPY 4TH MONTHSARY MY LOVIE</h1>
+        <h2>Hi lovie</h2>
+        <p>first things first you know naman diba na i can't really express my feelings or i cannot really what i really feels but here's a little grettings for you uhm Happy 4th monthsary po though we're both know that this past few weeks we've been through a lot of misunderstanding and also a lot of hurtful things that i did to you and all of it was my fault for not treating you right and making you exhausted</p>
+      </section>
+    </article>
+
+    <article class="memory">
+      <figure class="memory-photo">
         <img src="image2.jpg" alt="Favorite memory two" decoding="async">
         <div class="photo-word" aria-hidden="true">YOURS</div>
       </figure>
-      <figure class="photo">
+      <section class="letter-part">
+        <h2>I'm really sorry</h2>
+        <p>I'm for what ive done i know i always say this but i hope that you will still with me when i change a i can gave all of the things i can't give you the love that I'd never gave you i hope that you still wait for me until the day that i can gave you all what i had but for now is all i can promise is only loyalty the rest is soon hehe but yea I'm really sorry po specially the days when i left you and didn't talk you about the problem i know your drained na po and i hope that naa pay natira nga bit patients but also i hope na hindi mopo pangitaon sa iban akong mga pag kukulang saimo and also</p>
+      </section>
+    </article>
+
+    <article class="memory">
+      <figure class="memory-photo">
         <img src="image3.jpg" alt="Favorite memory three" decoding="async">
         <div class="photo-word" aria-hidden="true">FOREVER</div>
       </figure>
-    </section>
-
-    <section class="message">
-      <h1>HAPPY 4TH MONTHSARY MY LOVIE</h1>
-
-      <div>
-        <h2>Dearest Ericha</h2>
-        <p>Happy monthsary, my love.<br>Looking back on this past month, my favorite moments are all the ones I spent with you.</p>
-      </div>
-
-      <div class="thank-you">
-        <h2>Thank you</h2>
-        <p>Thank you for your patience, your kindness, and for always making me feel special.</p>
-      </div>
-
-      <div class="forever">
-        <h2>Always &amp; Forever</h2>
-        <p>I am so grateful to have you by my side, and I can't wait to see what the future holds for us.
-          <strong class="signature">Forever yours,<br>Your yannie</strong>
-        </p>
-      </div>
-    </section>
+      <section class="letter-part">
+        <h2>Thank you always</h2>
+        <p>thank you always for making me happy making me feel loved making me feel important and making me feel seen and also thank you for appreciating my little efforts thats all po all i can say and wait me until maka bawi napo ako sa pagmamahal na ibinigay nyo po i won't leave even if maka na ako hehe i love you always lovie and always always i always choose you</p>
+        <p>from you yannie your manhid na na kaaway hehe</p>
+      </section>
+    </article>
 
     <section class="video-section" aria-label="YouTube video">
       <h2>A little video for you</h2>
