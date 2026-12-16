@@ -372,6 +372,40 @@
       color: #b82f62;
     }
 
+    .video-section {
+      grid-column: 1 / -1;
+      padding: 28px;
+      background: linear-gradient(145deg, #fff8fb, #f7dfe8);
+    }
+
+    .video-section h2 {
+      margin-bottom: 14px;
+      color: #a82d57;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      text-align: center;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 56.25%;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      background: #2b1422;
+      box-shadow: 0 8px 22px rgba(79, 48, 84, 0.18);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
     .music-btn:focus-visible {
       outline: 3px solid #fff;
       outline-offset: 3px;
@@ -396,6 +430,10 @@
 
       .message {
         padding: 42px 28px 36px;
+      }
+
+      .video-section {
+        padding: 22px;
       }
 
       .message h1 {
@@ -423,6 +461,10 @@
 
       .message {
         padding: 36px 22px 30px;
+      }
+
+      .video-section {
+        padding: 16px;
       }
 
       .message h1 {
@@ -519,6 +561,21 @@
         <p>I am so grateful to have you by my side, and I can't wait to see what the future holds for us.
           <strong class="signature">Forever yours,<br>Your yannie</strong>
         </p>
+      </div>
+    </section>
+
+    <section class="video-section" aria-label="YouTube video">
+      <h2>A little video for you</h2>
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/wUXf5K2KPj4?rel=0"
+          title="A little video for you"
+          loading="lazy"
+          allowfullscreen
+          scrolling="no"
+          allow="accelerometer *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *;"
+          referrerpolicy="strict-origin"
+        ></iframe>
       </div>
     </section>
   </main>
